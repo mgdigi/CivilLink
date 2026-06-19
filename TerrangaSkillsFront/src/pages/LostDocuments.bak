@@ -1,0 +1,137 @@
+export default function LostDocuments() {
+  return (
+    <div>
+      <PageHeader
+        title="Documents perdus"
+        subtitle="Gestion des déclarations de perte et des documents retrouvés"
+      />
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(4,1fr)",
+          gap: "20px",
+          marginBottom: "24px",
+        }}
+      >
+        <StatCard
+          title="Déclarations"
+          value="124"
+          trend="+6%"
+          icon={FolderOpen}
+        />
+
+        <StatCard
+          title="Perdus"
+          value="87"
+          trend="+3%"
+          icon={AlertTriangle}
+        />
+
+        <StatCard
+          title="Retrouvés"
+          value="37"
+          trend="+9%"
+          icon={CheckCircle2}
+        />
+
+        <StatCard
+          title="Remis"
+          value="21"
+          trend="+5"
+          icon={Search}
+        />
+      </div>
+
+      <div
+        style={{
+          background: "#FFFFFF",
+          border: "1px solid #E5E7EB",
+          borderRadius: "24px",
+          overflow: "hidden",
+        }}
+      >
+        <div
+          style={{
+            padding: "20px",
+            borderBottom: "1px solid #E5E7EB",
+          }}
+        >
+          <div style={{ width: "350px" }}>
+            <SearchInput placeholder="Rechercher un document..." />
+          </div>
+        </div>
+
+        <table
+          style={{
+            width: "100%",
+            borderCollapse: "collapse",
+          }}
+        >
+          <thead>
+            <tr style={{ background: "#F8FAFC" }}>
+              <th style={{ padding: "18px", textAlign: "left" }}>Référence</th>
+              <th style={{ padding: "18px", textAlign: "left" }}>Document</th>
+              <th style={{ padding: "18px", textAlign: "left" }}>Citoyen</th>
+              <th style={{ padding: "18px", textAlign: "left" }}>Date</th>
+              <th style={{ padding: "18px", textAlign: "left" }}>Statut</th>
+              <th style={{ padding: "18px", textAlign: "left" }}>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {documents.map((doc) => (
+              <tr
+                key={doc.id}
+                style={{
+                  borderTop: "1px solid #E5E7EB",
+                }}
+              >
+                <td style={{ padding: "18px" }}>{doc.id}</td>
+                <td style={{ padding: "18px" }}>{doc.type}</td>
+                <td style={{ padding: "18px" }}>{doc.citoyen}</td>
+                <td style={{ padding: "18px" }}>{doc.date}</td>
+
+                <td style={{ padding: "18px" }}>
+                  <span
+                    style={{
+                      padding: "6px 12px",
+                      borderRadius: "999px",
+                      fontSize: "12px",
+                      fontWeight: 600,
+                      background:
+                        doc.statut === "Retrouvé"
+                          ? "#DCFCE7"
+                          : "#FEF3C7",
+                      color:
+                        doc.statut === "Retrouvé"
+                          ? "#15803D"
+                          : "#B45309",
+                    }}
+                  >
+                    {doc.statut}
+                  </span>
+                </td>
+
+                <td style={{ padding: "18px" }}>
+                  <button
+                    style={{
+                      width: "38px",
+                      height: "38px",
+                      borderRadius: "12px",
+                      border: "1px solid #E5E7EB",
+                      background: "#FFFFFF",
+                      cursor: "pointer",
+                    }}
+                  >
+                    <Eye size={16} />
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}

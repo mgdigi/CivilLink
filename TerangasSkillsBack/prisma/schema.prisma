@@ -1,0 +1,215 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  AGENT
+  CITIZEN
+}
+
+enum RequestStatus {
+  SUBMITTED
+  ASSIGNED
+  IN_PROGRESS
+  PROCESSED
+  VALIDATED
+  AWAITING_PAYMENT
+  COMPLETED
+  REJECTED
+}
+
+enum ComplaintStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum MissingDocumentStatus {
+  MISSING
+  FOUND
+  RETURNED
+  ARCHIVED
+}
+
+model Department {
+  id           String        @id @default(uuid())
+  name         String        @unique // ETAT_CIVIL, URBANISME, AFFAIRES_SOCIALES, VOIRIE
+  description  String?
+  agents       User[]
+  requestTypes RequestType[]
+  complaints   Complaint[]
+}
+
+model RequestType {
+  id           String                  @id @default(uuid())
+  name         String                  @unique // Acte de naissance, etc.
+  description  String?
+  departmentId String
+  department   Department              @relation(fields: [departmentId], references: [id])
+  requests     AdministrativeRequest[]
+}
+
+model User {
+  id           String  @id @default(uuid())
+  email        String  @unique
+  password     String
+  firstName    String
+  lastName     String
+  phone        String?
+  role         Role    @default(CITIZEN)
+  isActive     Boolean @default(true)
+  refreshToken String?
+
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  administrativeRequests  AdministrativeRequest[]  @relation("CitizenRequests")
+  assignedRequests        AdministrativeRequest[]  @relation("AssignedAgent")
+  complaints              Complaint[]
+  missingDocumentsReports MissingDocument[]
+  actions                 ActionLog[]
+  documentsReceived       AdministrativeDocument[] @relation("CitizenDocs")
+  documentsIssued         AdministrativeDocument[] @relation("AgentDocs")
+  createdProjects         InvestmentProject[]      @relation("CreatedProjects")
+}
+
+model AdministrativeRequest {
+  id          String        @id @default(uuid())
+  title       String
+  description String
+  data        Json?
+  attachments String[]
+  status      RequestStatus @default(SUBMITTED)
+
+  requestTypeId String
+  requestType   RequestType @relation(fields: [requestTypeId], references: [id])
+
+  citizenId String
+  citizen   User   @relation("CitizenRequests", fields: [citizenId], references: [id])
+
+  assignedAgentId String?
+  assignedAgent   User?   @relation("AssignedAgent", fields: [assignedAgentId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  document AdministrativeDocument?
+  history  ActionLog[]
+}
+
+model AdministrativeDocument {
+  id             String  @id @default(uuid())
+  documentNumber String  @unique
+  fileUrl        String
+  qrCode         String? @unique
+  status         String  @default("VALID")
+
+  citizenId String
+  citizen   User   @relation("CitizenDocs", fields: [citizenId], references: [id])
+
+  agentId String
+  agent   User   @relation("AgentDocs", fields: [agentId], references: [id])
+
+  requestId String                @unique
+  request   AdministrativeRequest @relation(fields: [requestId], references: [id])
+
+  issuedAt  DateTime @default(now())
+  createdAt DateTime @default(now())
+}
+
+model Complaint {
+  id          String          @id @default(uuid())
+  title       String
+  description String
+  photoUrl    String?
+  latitude    Float?
+  longitude   Float?
+  status      ComplaintStatus @default(OPEN)
+
+  citizenId String
+  citizen   User   @relation(fields: [citizenId], references: [id])
+
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  history ActionLog[]
+}
+
+model MissingDocument {
+  id               String                @id @default(uuid())
+  title            String
+  description      String
+  photoUrl         String?
+  lastSeenLocation String?
+  latitude         Float?
+  longitude        Float?
+  status           MissingDocumentStatus @default(MISSING)
+  isVerified       Boolean               @default(false)
+
+  reportedById String
+  reportedBy   User   @relation(fields: [reportedById], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  history ActionLog[]
+}
+
+enum ProjectStatus {
+  PLANNED
+  IN_PROGRESS
+  COMPLETED
+  SUSPENDED
+  CANCELLED
+}
+
+model InvestmentProject {
+  id          String        @id @default(uuid())
+  name        String
+  description String?
+  budget      Float
+  company     String?
+  progress    Int           @default(0) // percentage 0-100
+  status      ProjectStatus @default(PLANNED)
+  startDate   DateTime?
+  endDate     DateTime?
+
+  createdById String
+  createdBy   User   @relation("CreatedProjects", fields: [createdById], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ActionLog {
+  id          String  @id @default(uuid())
+  action      String // ex: STATUS_CHANGED, CREATED
+  description String?
+
+  actorId String
+  actor   User   @relation(fields: [actorId], references: [id])
+
+  administrativeRequestId String?
+  administrativeRequest   AdministrativeRequest? @relation(fields: [administrativeRequestId], references: [id])
+
+  complaintId String?
+  complaint   Complaint? @relation(fields: [complaintId], references: [id])
+
+  missingDocumentId String?
+  missingDocument   MissingDocument? @relation(fields: [missingDocumentId], references: [id])
+
+  createdAt DateTime @default(now())
+}

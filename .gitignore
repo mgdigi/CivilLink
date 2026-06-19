@@ -1,0 +1,70 @@
+/TerangasSkillsBack/.env
+/TerangasSkillsBack/node_modules
+/TerangasSkillsBack/build
+/TerangasSkillsBack/.vscode
+/TerrangaSkillsFront/node_modules
+/TerrangaSkillsFront/build
+/TerrangaSkillsFront/.env 
+/TerrangaSkillsFront/dist
+
+/TerangasSkillsBack/dist
+/TerangaSkillsMobile/.gradle
+/TerangaSkillsMobile/build
+/TerangaSkillsMobile/android/build
+/TerangaSkillsMobile/android/.gradle
+/TerangaSkillsMobile/.idea
+/TerangaSkillsMobile/.dart_tool
+/TerangaSkillsMobile/ios/.bi
+/TerangaSkillsMobile/android/.kotlin
+/TerangaSkillsMobile/gradle
+/TerangaSkillsMobile/app
+/TerangaSkillsMobile/.flutter-plugins-dependencies
+/TerangaSkillsMobile/.symlinks
+/TerangaSkillsMobile/teranga_skills.iml
+
+
+# Miscellaneous
+/TerangaSkillsMobile/*.log
+/TerangaSkillsMobile/*.pyc
+/TerangaSkillsMobile/*.swp
+/TerangaSkillsMobile/.DS_Store
+/TerangaSkillsMobile/.atom/
+/TerangaSkillsMobile/.build/
+/TerangaSkillsMobile/.buildlog/
+/TerangaSkillsMobile/.history
+/TerangaSkillsMobile/.svn/
+/TerangaSkillsMobile/.swiftpm/
+/TerangaSkillsMobile/migrate_working_dir/
+
+# IntelliJ related
+/TerangaSkillsMobile/*.iml
+/TerangaSkillsMobile/*.ipr
+/TerangaSkillsMobile/*.iws
+/TerangaSkillsMobile/.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+/TerangaSkillsMobile/**/doc/api/
+/TerangaSkillsMobile/**/ios/Flutter/.last_build_id
+/TerangaSkillsMobile/.dart_tool/
+/TerangaSkillsMobile/.flutter-plugins-dependencies
+/TerangaSkillsMobile/.pub-cache/
+/TerangaSkillsMobile/.pub/
+/TerangaSkillsMobile/build/
+/TerangaSkillsMobile/coverage/
+
+# Symbolication related
+/TerangaSkillsMobile/app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/TerangaSkillsMobile/android/app/debug
+/TerangaSkillsMobile/android/app/profile
+/TerangaSkillsMobile/android/app/release
+/TerangaSkillsMobile/.env
